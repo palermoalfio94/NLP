@@ -4,7 +4,7 @@ Esercizi per il corso di Natural Language Processing. Ogni attività ha una prop
 
 ## RegexLab — lezioni 1 e 2
 
-**[Apri i file di RegexLab](./RegexLab/)**
+**[Inizia i 25 esercizi di RegexLab](https://palermoalfio94.github.io/NLP/RegexLab/index.html)**
 
 Per studiare sul tuo computer, scarica il [repository in ZIP](https://github.com/palermoalfio94/NLP/archive/refs/heads/main.zip), estrailo e apri `index.html` nel browser. Serve una connessione a Internet per caricare [Pyodide 0.27.7](https://cdn.jsdelivr.net/pyodide/v0.27.7/full/) da jsDelivr. Python viene eseguito nel browser. Non occorre installare nulla.
 
