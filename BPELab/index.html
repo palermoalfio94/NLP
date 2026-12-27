@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BPE Lab · NLP</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="bpe.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header><div class="top">
+    <a class="brand" href="../index.html" title="Tutti gli esercizi"><span class="logo">ab</span>BPE Lab</a>
+    <nav><a href="../RegexLab/index.html">RegexLab ↗</a><button type="button" class="outline" id="guide">Guida rapida</button></nav>
+  </div></header>
+  <main>
+    <section id="setup">
+      <div class="label">NLP &nbsp; / &nbsp; LEZIONE 02 &nbsp; / &nbsp; SLIDE 26–37</div>
+      <h1>Byte Pair Encoding</h1>
+      <p class="lead">Inserisci il tuo corpus e svolgi l’esercizio una fusione alla volta.</p>
+      <div class="layout">
+        <form class="card" id="form">
+          <div class="row"><label for="corpus">Corpus di addestramento</label><button type="button" class="link" id="clear">Svuota</button></div>
+          <textarea id="corpus" required maxlength="20000" spellcheck="false" rows="5" placeholder="Scrivi o incolla le parole separate da spazi…">play played play player played play player play playing played</textarea>
+          <div class="row info"><span id="size"></span><button type="button" id="example" class="link">Esempio delle slide</button></div>
+          <div class="fields">
+            <div><label for="k">Numero di fusioni</label><div class="stepper"><button type="button" id="minus" aria-label="Riduci le fusioni">−</button><input id="k" type="number" min="1" max="100" required value="4"><button type="button" id="plus" aria-label="Aumenta le fusioni">+</button></div></div>
+            <div><label for="word">Parola da tokenizzare</label><input id="word" maxlength="120" type="text" spellcheck="false" value="replaying" placeholder="Facoltativa"></div>
+          </div>
+          <p class="small">Il sito aggiunge automaticamente <code>_</code> a fine parola. Distingue maiuscole e minuscole e conserva la punteggiatura.</p>
+          <p id="issue" role="alert"></p>
+          <div class="footer"><button class="primary" type="submit">Inizia esercizio <span aria-hidden="true">→</span></button></div>
+        </form>
+        <aside class="card overview">
+          <h2>Come si svolge</h2>
+          <ol>
+            <li><strong>Conta le parole</strong><p>Raggruppa le forme uguali e scrivi le frequenze.</p></li>
+            <li><strong>Conta le coppie</strong><p>Considera i simboli vicini e il peso di ogni riga.</p></li>
+            <li><strong>Scegli la fusione</strong><p>Unisci due simboli. In caso di parità scegli tu come proseguire.</p></li>
+            <li><strong>Tokenizza</strong><p>Applica le regole alla parola nuova, nell’ordine appreso.</p></li>
+          </ol>
+        </aside>
+      </div>
+    </section>
+    <section id="exercise" hidden></section>
+  </main>
+  <dialog id="modal">
+    <div class="row"><h2>Guida rapida al BPE</h2><button class="outline" id="close">Chiudi</button></div>
+    <p>Il corpus è una lista di parole separate da spazi o a capo. Una parola ripetuta tre volte ha peso 3. Ogni carattere è un simbolo iniziale, compreso <code>_</code> alla fine di ogni parola.</p>
+    <h3>Come si contano le coppie?</h3>
+    <p>Scorri la riga di un simbolo alla volta. In <code>a a a _</code> la coppia <code>a a</code> compare due volte. Se la parola ha frequenza 3, contribuisce per 6 al conteggio della coppia.</p>
+    <h3>Come si sceglie una fusione?</h3>
+    <p>Scegli una coppia di frequenza massima. Se più coppie hanno lo stesso massimo puoi sceglierne una qualsiasi. Sostituisci le occorrenze da sinistra a destra, senza sovrapporle. Da <code>a a a _</code> ottieni <code>aa a _</code>.</p>
+    <h3>Come si usa il vocabolario?</h3>
+    <p>I vecchi simboli restano nel vocabolario. Applica le regole nell’ordine appreso alla nuova parola, saltando quelle che non si applicano. Le frequenze della nuova parola non cambiano le regole.</p>
+    <p>Il corpus e i calcoli restano nel browser. Puoi usare fino a 20.000 caratteri, 100 parole distinte e 100 fusioni.</p>
+  </dialog>
+</body></html>

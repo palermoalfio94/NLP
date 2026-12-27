@@ -3,8 +3,23 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="refresh" content="0;url=./RegexLab/index.html">
   <title>NLP · Esercizi interattivi</title>
+  <link rel="stylesheet" href="./BPELab/style.css">
+  <style>
+    main{max-width:970px;padding-top:10vh}
+    .layout{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));align-items:stretch}
+    .card{display:flex;flex-direction:column;align-items:flex-start}
+    .card h2{margin-top:19px;font-size:26px}.card p{margin-bottom:26px}
+    .card .link{margin-top:auto}.card:hover{border-color:var(--purple)}
+  </style>
 </head>
-<body><a href="./RegexLab/index.html">Apri RegexLab · Lezioni 1 e 2</a></body>
-</html>
+<body>
+  <main>
+    <div class="label">NLP &nbsp; / &nbsp; ESERCIZI INTERATTIVI</div>
+    <h1>Natural Language Processing</h1>
+    <div class="layout">
+      <a class="card" href="./RegexLab/index.html"><span class="logo">.*</span><h2>RegexLab</h2><p>Allenati sulle espressioni regolari con 25 esercizi e una simulazione dello scritto.</p><span class="link">Apri RegexLab →</span></a>
+      <a class="card" href="./BPELab/index.html"><span class="logo">ab</span><h2>BPE Lab</h2><p>Scegli il corpus, conta le coppie, esegui le fusioni e tokenizza una parola nuova.</p><span class="link">Apri BPE Lab →</span></a>
+    </div>
+  </main>
+</body></html>

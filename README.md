@@ -2,6 +2,16 @@
 
 Esercizi per il corso di Natural Language Processing. Ogni attività ha una propria cartella.
 
+## BPE Lab — lezione 2
+
+**[Apri BPE Lab](https://palermoalfio94.github.io/NLP/BPELab/)**
+
+Un solo esercizio con corpus personalizzabile. Incolla le parole separate da spazi, scegli quante fusioni fare e inserisci una parola da tokenizzare con i caratteri del corpus. Puoi anche lasciare vuota la parola e fermarti al vocabolario finale.
+
+Le frequenze sono pesate per il numero di occorrenze. A parità di frequenza massima puoi scegliere qualsiasi coppia e annullare una fusione per provare un percorso diverso. Il simbolo `_` indica la fine della parola. La guida spiega i conteggi e le sovrapposizioni.
+
+Tutti i calcoli avvengono nel browser. Puoi anche aprire `BPELab/index.html` offline dopo aver estratto lo ZIP. Il browser salva l’ultimo esercizio in locale.
+
 ## RegexLab — lezioni 1 e 2
 
 **[Inizia i 25 esercizi di RegexLab](https://palermoalfio94.github.io/NLP/RegexLab/index.html)**
@@ -22,7 +32,9 @@ I progressi rimangono nel browser sul dispositivo in uso. Cambiando browser, ind
 
 ## Struttura
 
-- `index.html` apre la prima attività.
+- `BPELab/` contiene l’interfaccia e il motore BPE in JavaScript.
+
+- `index.html` permette di scegliere il laboratorio.
 - `RegexLab/index.html`, `style.css` e `app.js` contengono l’interfaccia.
 - `RegexLab/motore.js` contiene le tracce e il correttore Python.
 - `RegexLab/browser.js` carica Python in un Web Worker e limita il tempo di esecuzione dei pattern.
