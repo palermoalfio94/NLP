@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>N-gram Lab · NLP</title>
+  <link rel="stylesheet" href="../BPELab/style.css">
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./model.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<header><div class="top">
+  <a class="brand" href="../index.html" title="Tutti gli esercizi"><span class="logo">P</span>N-gram Lab</a>
+  <nav><a href="../BPELab/index.html">BPE Lab ↗</a><button type="button" class="outline" id="help">Guida rapida</button></nav>
+</div></header>
+<main>
+  <div class="label">NLP &nbsp; / &nbsp; LEZIONI 3–4</div>
+  <h1>Probabilità con gli N-gram</h1>
+  <div class="tabs">
+    <a href="#token" id="tokenTab">1. Prossimo token</a>
+    <a href="#frase" id="sentenceTab">2. Frase intera</a>
+  </div>
+  <div class="layout">
+    <section class="card task">
+      <form id="problem">
+        <div class="row"><h2 id="question"></h2><button class="link" id="restart" type="button">Ricomincia</button></div>
+        <div id="inputs"></div><div id="cases" aria-label="Esempi sul corpus iniziale"></div>
+        <div class="choices">
+          <div><label for="order">Modello</label><select id="order"><option value="2">Bigrammi</option><option value="3">Trigrammi</option></select></div>
+          <div><label for="method">Stima</label><select id="method"><option value="0">MLE senza smoothing</option><option value="1">Laplace (+1)</option></select></div>
+        </div>
+        <div id="preview"></div>
+      </form>
+      <div id="steps" aria-live="polite"></div>
+    </section>
+    <aside class="card">
+      <div class="row"><h2>Corpus</h2><button class="link" id="edit">Modifica</button></div>
+      <div id="editor" hidden>
+        <label for="corpus">Una frase per riga</label>
+        <textarea id="corpus" maxlength="16000" rows="7" spellcheck="false"></textarea>
+        <p class="small">Per ripetere una frase scrivi, ad esempio, <code>3 × oggi bevo tè</code>. Puoi anche ripetere le righe.</p>
+        <div class="row"><button id="apply" class="primary">Usa corpus</button><button id="cancel" class="outline">Annulla</button></div>
+        <div id="error" role="alert"></div>
+      </div>
+      <div id="data"><div id="meta" class="small"></div><div id="lines"></div>
+        <p id="legend" class="small"></p>
+        <div class="presets"><button class="link" id="original">Corpus «Oggi ho caldo»</button><button class="link" id="extra">Aggiungi «Ieri ho caldo»</button></div>
+        <details><summary>Come contiamo i token?</summary><p class="small">Il sito converte in minuscolo, separa sugli spazi e tratta la punteggiatura comune come separatore. Ogni riga è una frase. L’inizio &lt;s&gt; è solo contesto. La fine &lt;/s&gt; è un esito possibile e fa parte del vocabolario.</p></details>
+      </div>
+    </aside>
+  </div>
+</main>
+<dialog id="guide"><div class="row"><h2>Guida rapida</h2><button id="close" class="outline">Chiudi</button></div>
+<h3>Qual è la storia?</h3><p>In P(w | h), w è ciò che prevedi e h è il contesto. Il bigramma usa l’ultimo token, il trigramma gli ultimi due. All’inizio aggiungi uno o due &lt;s&gt; per completare la storia.</p>
+<h3>Come si calcola una previsione?</h3><p>Con MLE dividi le volte in cui h è seguito da w per tutte le volte in cui h ha un seguito. Con Laplace aggiungi 1 al numeratore e la dimensione del vocabolario al denominatore. Se h è sconosciuta, Laplace assegna 1/|V| a ogni esito del vocabolario.</p>
+<h3>Come si valuta la frase?</h3><p>Moltiplica le probabilità di tutte le predizioni, compresa la fine. La perplexity è l’inverso della radice M-esima del prodotto, dove M conta le parole previste più la fine. Un prefisso lascia aperta la possibilità di continuare.</p>
+<h3>Come si recupera una condizionata?</h3><p>Dividi la probabilità del prefisso esteso per quella del prefisso iniziale, purché sia positiva. Esempio: se «io leggo» vale 0,3 e «io» vale 0,6, allora P(leggo | io) = 0,3 / 0,6 = 0,5. Entrambi i prefissi sono senza fine frase.</p>
+</dialog>
+</body></html>

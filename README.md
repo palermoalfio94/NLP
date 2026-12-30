@@ -2,6 +2,13 @@
 
 Esercizi per il corso di Natural Language Processing. Ogni attività ha una propria cartella.
 
+## N-gram Lab — lezioni 3 e 4
+
+1. [Prossimo token](./NGramLab/index.html#token). Individua la storia, conta le occorrenze e calcola una probabilità condizionata.
+2. [Frase intera](./NGramLab/index.html#frase). Calcola i singoli fattori, includi la fine e ricava probabilità e perplexity.
+
+I due esercizi condividono il corpus, il modello a bigrammi o trigrammi e la stima MLE o Laplace. Usa una frase per riga, anche con una frequenza come `2 × oggi ho caldo`. La configurazione è salvata nel browser. I calcoli funzionano anche offline aprendo il file HTML. Il vocabolario è chiuso e comprende la fine della frase. Una parola mai vista richiede una gestione separata dagli N-gram con conteggio zero.
+
 ## BPE Lab — lezione 2
 
 **[Apri BPE Lab](https://palermoalfio94.github.io/NLP/BPELab/)**
